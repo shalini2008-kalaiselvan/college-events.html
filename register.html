@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Registration</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background: #f4f6f9; }
+        .header {
+            background: linear-gradient(135deg, #4a69bd, #6c5ce7);
+            color: white; padding: 20px; font-size: 24px; font-weight: bold;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .navbar { display: flex; gap: 5px; }
+        .navbar button { width: auto; padding: 8px 16px; font-size: 14px; background: rgba(255,255,255,0.2); border: 1px solid white; border-radius: 6px; color: white; cursor: pointer; }
+        .container { max-width: 900px; margin: 30px auto; padding: 20px; }
+        .form-box { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.15); }
+        .form-box h2 { text-align: center; color: #4a69bd; margin-bottom: 20px; }
+        .row { display: flex; gap: 15px; margin-bottom: 15px; }
+        .field { flex: 1; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input, select { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px; }
+        .submit-btn { width: 100%; padding: 14px; background: #4a69bd; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; margin-top: 10px; }
+        .submit-btn:hover { background: #3b539b; }
+        .submit-btn:disabled { background: #999; cursor: not-allowed; }
+        .success-msg { display: none; background: #d4edda; color: #155724; padding: 15px; border-radius: 8px; text-align: center; margin-bottom: 15px; font-weight: bold; }
+        .error-msg { display: none; background: #f8d7da; color: #721c24; padding: 15px; border-radius: 8px; text-align: center; margin-bottom: 15px; font-weight: bold; }
+        .loading-msg { display: none; background: #cce5ff; color: #004085; padding: 15px; border-radius: 8px; text-align: center; margin-bottom: 15px; }
+        @media(max-width:700px) { .row { flex-direction: column; } }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <span>College Event Management System</span>
+    <div class="navbar">
+        <button onclick="window.location.href='events.html'">Home</button>
+        <button onclick="window.location.href='index.html'">Logout</button>
+    </div>
+</div>
+
+<div class="container">
+    <div class="form-box">
+        <h2>Register Form</h2>
+
+        <div class="loading-msg" id="loadingMsg">⏳ Submitting... Please wait</div>
+        <div class="success-msg" id="successMsg">✅ Registration Successful! Confirmation email sent to your inbox.</div>
+        <div class="error-msg" id="errorMsg"></div>
+
+        <form id="registerForm">
+            <div class="row">
+                <div class="field">
+                    <label>Student Name</label>
+                    <input type="text" id="name" placeholder="Enter your name">
+                </div>
+                <div class="field">
+                    <label>Email ID</label>
+                    <input type="email" id="email" placeholder="Enter your email">
+                </div>
+            </div>
+            <div class="row">
+                <div class="field">
+                    <label>Roll Number</label>
+                    <input type="text" id="roll" placeholder="Enter roll number">
+                </div>
+                <div class="field">
+                    <label>Phone Number</label>
+                    <input type="text" id="phone" placeholder="Enter 10-digit phone">
+                </div>
+            </div>
+            <div class="row">
+                <div class="field">
+                    <label>Department</label>
+                    <select id="dept">
+                        <option value="">Select Department</option>
+                        <option value="BCA">BCA</option>
+                        <option value="B.Sc CS">B.Sc Computer Science</option>
+                        <option value="B.Com">B.Com</option>
+                        <option value="BBA">BBA</option>
+                        <option value="BA English">BA English</option>
+                        <option value="B.Sc Maths">B.Sc Mathematics</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Year</label>
+                    <select id="year">
+                        <option value="">Select Year</option>
+                        <option value="I Year">I Year</option>
+                        <option value="II Year">II Year</option>
+                        <option value="III Year">III Year</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row">
+                <div class="field">
+                    <label>Gender</label>
+                    <select id="gender">
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Event</label>
+                    <select id="event">
+                        <option value="">Select Event</option>
+                        <option value="Coding Contest">Coding Contest</option>
+                        <option value="Paper Presentation">Paper Presentation</option>
+                        <option value="Quiz Competition">Quiz Competition</option>
+                        <option value="Sports Event">Sports Event</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">Submit Registration</button>
+        </form>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script>
+    emailjs.init("3OBToHsBTvEWgVOCd");
+
+    document.getElementById("registerForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        const name   = document.getElementById("name").value.trim();
+        const email  = document.getElementById("email").value.trim();
+        const roll   = document.getElementById("roll").value.trim();
+        const phone  = document.getElementById("phone").value.trim();
+        const dept   = document.getElementById("dept").value;
+        const year   = document.getElementById("year").value;
+        const gender = document.getElementById("gender").value;
+        const event  = document.getElementById("event").value;
+
+        const successMsg = document.getElementById("successMsg");
+        const errorMsg   = document.getElementById("errorMsg");
+        const loadingMsg = document.getElementById("loadingMsg");
+        const submitBtn  = document.getElementById("submitBtn");
+
+        successMsg.style.display = "none";
+        errorMsg.style.display   = "none";
+        loadingMsg.style.display = "none";
+
+        // Validation
+        if (!name || !email || !roll || !phone || !dept || !year || !gender || !event) {
+            showError("Please fill all fields");
+            return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            showError("Enter a valid email address");
+            return;
+        }
+        if (!/^[0-9]{10}$/.test(phone)) {
+            showError("Phone number must be 10 digits");
+            return;
+        }
+
+        // Show loading
+        loadingMsg.style.display = "block";
+        submitBtn.textContent = "Submitting...";
+        submitBtn.disabled = true;
+
+        // Date & Time
+        const now = new Date();
+        const days   = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+        const months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+        const day_name      = days[now.getDay()];
+        const date_str      = now.getDate() + " " + months[now.getMonth()] + " " + now.getFullYear();
+        const time_str      = now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: true });
+        const registered_at = day_name + ", " + date_str + " at " + time_str;
+
+        // Save to localStorage — யாரும் எத்தனை தடவை வேணும்னாலும் register பண்ணலாம்
+        let students = JSON.parse(localStorage.getItem("students")) || [];
+        const student = { id: Date.now(), name, email, roll, phone, dept, year, gender, event, registeredAt: registered_at };
+        students.push(student);
+        localStorage.setItem("students", JSON.stringify(students));
+
+        // Template params
+        const templateParams = {
+            to_email:      email,
+            name:          name,
+            email:         email,
+            roll:          roll,
+            phone:         phone,
+            dept:          dept,
+            year:          year,
+            gender:        gender,
+            event:         event,
+            day_name:      day_name,
+            date_str:      date_str,
+            time_str:      time_str,
+            registered_at: registered_at
+        };
+
+        try {
+            // ✅ 1. Student confirmation email
+            await emailjs.send("service_yrmbtyk", "template_hghfqk1", templateParams);
+            console.log("Student email sent!");
+
+            // ✅ 2. Admin notification email
+            await emailjs.send("service_yrmbtyk", "template_tpa8pxh", templateParams);
+            console.log("Admin email sent!");
+
+            loadingMsg.style.display = "none";
+            successMsg.style.display = "block";
+            document.getElementById("registerForm").reset();
+
+        } catch (err) {
+            console.error("EmailJS error:", err);
+            loadingMsg.style.display = "none";
+            showError("Failed to send email: " + (err.text || err.message || "Unknown error"));
+        }
+
+        submitBtn.textContent = "Submit Registration";
+        submitBtn.disabled = false;
+    });
+
+    function showError(msg) {
+        const errorMsg = document.getElementById("errorMsg");
+        errorMsg.textContent = "❌ " + msg;
+        errorMsg.style.display = "block";
+    }
+</script>
+
+</body>
+</html>

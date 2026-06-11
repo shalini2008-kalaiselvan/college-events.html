@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Events Page</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f3f6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4a69bd, #6c5ce7);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 20px;
+            color: #333;
+        }
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .icon {
+            width: 70px;
+            height: 70px;
+            margin: auto;
+            border-radius: 50%;
+            background: #4a69bd;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+        }
+
+        .card h3 {
+            margin: 15px 0 10px;
+            color: #4a69bd;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .btn {
+            margin-top: 12px;
+            padding: 10px;
+            width: 100%;
+            border: none;
+            background: #4a69bd;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .btn:hover {
+            background: #3b539b;
+        }
+        
+
+        /* slider */
+        .slider {
+    width: 90%;
+    max-width: 900px;
+    height: 350px;
+    margin: 30px auto;
+    position: relative;
+    overflow: hidden;
+}
+
+.slide {
+    display: none;
+    height: 100%;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.1);
+    padding: 40px;
+    text-align: center;
+}
+
+.slide.active {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.event-content {
+    max-width: 500px;
+}
+
+.icon {
+    width: 90px;
+    height: 90px;
+    margin: auto;
+    border-radius: 50%;
+    background: #4a69bd;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.btn {
+    padding: 12px 20px;
+    background: #4a69bd;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(74, 105, 189, 0.9);
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.arrow:hover {
+    background: #3b539b;
+}
+
+.prev {
+    left: 15px;
+}
+
+.next {
+    right: 15px;
+}
+       .navbar{
+            display: flex;
+            gap: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <span>College Event Management System</span>
+        
+        <div class="navbar">
+            <button class="btn" onclick="window.location.href='register.html'">Register</button>
+            <button class="btn" onclick="window.location.href='dashboard.html'">Dashboard</button>
+            <button class="btn" onclick="window.location.href='index.html'">Logout</button>
+        </div>
+    </div>
+
+    <!-- <h2>Upcoming Events</h2> -->
+<!-- 
+    <div class="card-container">
+
+        <div class="card">
+            <div class="icon">💻</div>
+            <h3>Coding Contest</h3>
+            <p>Show your programming skills</p>
+            <button class="btn" onclick="window.location.href='register.html'">
+                Register
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="icon">📄</div>
+            <h3>Paper Presentation</h3>
+            <p>Present your innovative ideas</p>
+            <button class="btn" onclick="window.location.href='register.html'">
+                Register
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="icon">🧠</div>
+            <h3>Quiz Competition</h3>
+            <p>Test your knowledge skills</p>
+            <button class="btn" onclick="window.location.href='register.html'">
+                Register
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="icon">🏆</div>
+            <h3>Sports Event</h3>
+            <p>Cricket, Football & More</p>
+            <button class="btn" onclick="window.location.href='register.html'">
+                Register
+            </button>
+        </div>
+
+    </div> -->
+    <h2>Upcoming Events</h2>
+
+<div class="slider">
+ <button class="arrow prev" onclick="prevSlide()">
+        ❮
+    </button>
+
+    <button class="arrow next" onclick="nextSlide()">
+        ❯
+    </button>
+    <div class="slide active">
+        <div class="event-content">
+            <div class="icon">💻</div>
+            <h2>Coding Contest</h2>
+            <p>Show your programming skills and compete with the best coders.</p>
+            <button class="btn" onclick="window.location.href='register.html'">
+                Register Now
+            </button>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="event-content">
+            <div class="icon">📄</div>
+            <h2>Paper Presentation</h2>
+            <p>Present innovative ideas and impress the judges.</p>
+            <button class="btn" onclick="window.location.href='register.html'">
+                Register Now
+            </button>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="event-content">
+            <div class="icon">🧠</div>
+            <h2>Quiz Competition</h2>
+            <p>Challenge your knowledge and win exciting prizes.</p>
+            <button class="btn" onclick="window.location.href='register.html'">
+                Register Now
+            </button>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="event-content">
+            <div class="icon">🏆</div>
+            <h2>Sports Event</h2>
+            <p>Participate in Cricket, Football and Athletics.</p>
+            <button class="btn" onclick="window.location.href='register.html'">
+                Register Now
+            </button>
+        </div>
+    </div>
+
+</div>
+<script>
+const slides = document.querySelectorAll(".slide");
+
+let current = 0;
+
+function showSlide(index) {
+
+    slides.forEach(slide => {
+        slide.classList.remove("active");
+    });
+
+    slides[index].classList.add("active");
+}
+
+function nextSlide() {
+
+    current++;
+
+    if (current >= slides.length) {
+        current = 0;
+    }
+
+    showSlide(current);
+}
+
+function prevSlide() {
+
+    current--;
+
+    if (current < 0) {
+        current = slides.length - 1;
+    }
+
+    showSlide(current);
+}
+
+/* Auto Slider */
+
+setInterval(() => {
+    nextSlide();
+}, 4000);
+</script>
+
+</body>
+
+</html>

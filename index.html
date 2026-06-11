@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login Page</title>
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg, #74ebd5, #9face6);
+    font-family: Arial, sans-serif;
+}
+.login-card{
+    width:320px;
+    padding:30px;
+    background:#fff;
+    border-radius:12px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+h2{ margin-bottom:20px; color:#333; }
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:8px;
+    outline:none;
+    font-size:14px;
+    box-sizing:border-box;
+}
+button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    border-radius:8px;
+    background:#4a69bd;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+button:hover{ background:#3b539b; }
+#msg{ margin-top:10px; font-size:13px; color:red; }
+</style>
+</head>
+<body>
+
+<div class="login-card">
+    <h2>Student Login</h2>
+    <input type="email" id="email" placeholder="Enter Email">
+    <input type="password" id="password" placeholder="Enter Password">
+    <button onclick="login()">Login</button>
+    <p id="msg"></p>
+</div>
+
+<script>
+    // ✅ Valid users list — இங்க add பண்ணலாம்
+    const users = [
+        { email: "shallinik2008@gmail.com", password: "123456" },
+        // மேலும் users சேர்க்கணும்னா இங்க போடுங்க:
+        // { email: "student2@gmail.com", password: "pass123" },
+    ];
+
+    function login() {
+        const email    = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value.trim();
+        const msg      = document.getElementById("msg");
+
+        if (!email || !password) {
+            msg.innerHTML = "Please enter Email & Password";
+            return;
+        }
+
+        const found = users.find(u => u.email === email && u.password === password);
+
+        if (found) {
+            sessionStorage.setItem("loggedIn", "true");
+            sessionStorage.setItem("userEmail", email);
+            window.location.href = "events.html";
+        } else {
+            msg.innerHTML = "Invalid Email or Password";
+        }
+    }
+</script>
+
+</body>
+</html>
